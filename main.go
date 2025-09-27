@@ -1,12 +1,17 @@
 package main
 
+import (
+	"assignment3/client"
+	"assignment3/devices"
+)
+
 func main() {
-	client := &Client{}
+	client := &client.Client{}
 
-	apple := &ApplePhone{}
-	client.ChargeDevice(apple)
+	applePhone := &devices.ApplePhone{}
+	client.ChargeDevice(applePhone)
 
-	android := &AndroidPhone{}
-	androidAdapter := &AndroidAdapter{android: android}
+	androidPhone := &devices.AndroidPhone{}
+	androidAdapter := devices.NewAndroidAdapter(androidPhone)
 	client.ChargeDevice(androidAdapter)
 }
